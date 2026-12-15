@@ -1,0 +1,7 @@
+MM> READ "include-missing.mm"
+Reading source file "include-missing.mm"... 24 bytes
+?Sorry, couldn't open the file "does-not-exist.mm".
+?Error: file "does-not-exist.mm" (included in "include-missing.mm") could not b
+e read
+?Source was not read due to error(s).  Please correct and try again.
+MM> Continuous scrolling is now in effect.

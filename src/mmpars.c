@@ -5872,11 +5872,9 @@ vstring readInclude(const char *fileBuf, long fileBufOffset,
           // Read the included file
           let(&fullIncludeFn, cat(g_rootDirectory, includeFn, NULL));
           free_vstring(tmpSource);
-          tmpSource = readFileToString(fullIncludeFn, 0 /* verbose */, &inclSize);
+          tmpSource = readFileToString(fullIncludeFn, 1 /* verbose */, &inclSize);
           if (tmpSource == NULL) {
-            // This one reads quietly, so it is the only message the user
-            // gets; it cannot say which of readFileToString()'s four
-            // reasons applied.
+            // readFileToString has already printed why it failed.
             print2(
                 "?Error: file \"%s\" (included in \"%s\") could not be read\n",
                 fullIncludeFn, sourceFileName);
