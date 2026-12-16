@@ -1630,8 +1630,9 @@ temp_nmbrString *nmbrExtractVars(const nmbrString *m) {
   v[0] = *NULL_NMBRSTRING;
   j = 0; // Length of output string
   for (i = 0; i < length; i++) {
-    // Use > because tokenNum=g_mathTokens is used by mmveri.c for dummy token.
-    if (m[i] < 0 || m[i] > g_mathTokens) bug(1328);
+    // The largest valid index is a dummy variable or the parser's boundary
+    // token; mmveri.c also uses tokenNum=g_mathTokens as a separator.
+    if (m[i] < 0 || m[i] > highestMathToken()) bug(1328);
     if (g_MathToken[m[i]].tokenType == (char)var_) {
       if (!nmbrElementIn(1, v, m[i])) { // Don't duplicate variable
         v[j] = m[i];

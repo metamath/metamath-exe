@@ -836,7 +836,7 @@ nmbrString *replaceStatement(long replStatemNum, long prfStep,
         hypLen = nmbrLen(hypMakeSubstList[hypSortMap[hyp]]);
         for (sym = 0; sym < hypLen; sym++) {
           k = ((nmbrString *)(hypMakeSubstList[hypSortMap[hyp]]))[sym];
-          if (k > g_mathTokens /* global */) {
+          if (isDummyVar(k)) {
             hasDummyVar = 1;
             break;
           }
@@ -908,7 +908,7 @@ nmbrString *replaceStatement(long replStatemNum, long prfStep,
             hypLen = nmbrLen(hypMakeSubstList[hypSortMap[i]]);
             for (sym = 0; sym < hypLen; sym++) {
               k = ((nmbrString *)(hypMakeSubstList[hypSortMap[i]]))[sym];
-              if (k > g_mathTokens /* global */) {
+              if (isDummyVar(k)) {
                 hasDummyVar = 1;
                 break;
               }
@@ -1099,8 +1099,7 @@ vstring getIndepKnownSteps(long proofStmt, long refStep)
     mathLen = nmbrLen(proofStepContent);
     if (mathLen == 0) bug(1835); // Shouldn't be empty
     for (mathLen = mathLen - 1; mathLen >= 0; mathLen--) {
-      if (((nmbrString *)proofStepContent)[mathLen] >
-          g_mathTokens /* global */) {
+      if (isDummyVar(((nmbrString *)proofStepContent)[mathLen])) {
         // The token is a dummy variable
         indepSteps[prfStep] = 'N';
         break;
@@ -2097,7 +2096,7 @@ void minimizeProof(long repStatemNum, long prvStatemNum,
       mlen = nmbrLen(mString);
       breakFlag = 0;
       for (sym = 0; sym < mlen; sym++) {
-        if (mString[sym] > g_mathTokens) {
+        if (isDummyVar(mString[sym])) {
           // It is a dummy var. (i.e. work variable $1, $2, etc.)
           breakFlag = 1;
           break;
@@ -2613,7 +2612,7 @@ char interactiveUnify(const nmbrString *schemeA, const nmbrString *schemeB,
       nmbrLet(&substResult, nmbrMid(unifiedScheme, stackUnkVarStart[var] + 1,
               stackUnkVarLen[var]));
       for (i = 0; i < nmbrLen(substResult); i++) {
-        if (substResult[i] > g_mathTokens) unkCount++;
+        if (isDummyVar(substResult[i])) unkCount++;
       }
     } // Next var
     thisUnifWeight = thisUnifWeight - onesCount;
@@ -2972,7 +2971,7 @@ char checkDummyVarIsolation(long testStep) { // 0=1st step, 1=2nd, etc.
   for (tokpos = 0; tokpos < nmbrLen((g_ProofInProgress.target)[testStep]);
       tokpos++) {
     token = ((nmbrString *)((g_ProofInProgress.target)[testStep]))[tokpos];
-    if (token > g_mathTokens /* global */) {
+    if (isDummyVar(token)) {
       if (!nmbrElementIn(1, dummyVarList, token)) {
         nmbrLet(&dummyVarList, nmbrAddElement(dummyVarList, token));
       }
@@ -2999,7 +2998,7 @@ char checkDummyVarIsolation(long testStep) { // 0=1st step, 1=2nd, etc.
   for (tokpos = 0; tokpos < nmbrLen((g_ProofInProgress.target)[parentStep]);
       tokpos++) {
     token = ((nmbrString *)((g_ProofInProgress.target)[parentStep]))[tokpos];
-    if (token > g_mathTokens /* global */) {
+    if (isDummyVar(token)) {
       if (nmbrElementIn(1, dummyVarList, token)) {
         // One of testStep's dummy vars occurs in the parent, so it
         // could be used elsewhere and is thus not "isolated".
@@ -3033,7 +3032,7 @@ char checkDummyVarIsolation(long testStep) { // 0=1st step, 1=2nd, etc.
       for (tokpos = 0; tokpos < nmbrLen((g_ProofInProgress.target)[prfStep]);
           tokpos++) {
         token = ((nmbrString *)((g_ProofInProgress.target)[prfStep]))[tokpos];
-        if (token > g_mathTokens /* global */) {
+        if (isDummyVar(token)) {
           if (nmbrElementIn(1, dummyVarList, token)) {
             // One of testStep's dummy vars occurs in the parent, so it
             // could be used elsewhere and is thus not "isolated".

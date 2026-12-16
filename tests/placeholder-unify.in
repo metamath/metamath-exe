@@ -1,0 +1,6 @@
+! Placeholder tokens for undeclared symbols sit below g_dummyVarBase.  A
+! placeholder in a proof step must not be treated as a dummy variable that
+! unification can assign, so the mismatched placeholders do not unify.
+prove th
+show new_proof /unknown
+exit

@@ -331,6 +331,16 @@ static inline long highestMathToken(void) {
   return g_dummyVarBase + g_dummyVars;
 }
 
+/*!
+ * \brief true if \p tokenNum is a proof assistant dummy variable
+ *
+ * Placeholder tokens for undeclared symbols sit below \ref g_dummyVarBase,
+ * so they are not dummy variables.
+ */
+static inline flag isDummyVar(long tokenNum) {
+  return tokenNum > g_dummyVarBase;
+}
+
 extern long g_MAX_INCLUDECALLS;
 extern struct includeCall_struct *g_IncludeCall;
 extern long g_includeCalls;
