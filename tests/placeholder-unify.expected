@@ -1,0 +1,51 @@
+MM> READ "placeholder-unify.mm"
+Reading source file "placeholder-unify.mm"... 48 bytes
+48 bytes were read into the source buffer.
+The source has 3 statements; 1 are $a and 1 are $p.
+
+?Error on line 2 of file "placeholder-unify.mm" at statement 2, label "ax",
+type "$a":
+ax $a wff aa $.
+          ^^
+This math symbol was not declared (with a "$c" or "$v" statement).
+
+?Error on line 2 of file "placeholder-unify.mm" at statement 2, label "ax",
+type "$a":
+ax $a wff aa $.
+          ^^
+This variable does not occur in any active "$e" or "$f" hypothesis.  All
+variables in "$a" and "$p" statements must appear in at least one such
+hypothesis.
+
+?Error on line 2 of file "placeholder-unify.mm" at statement 2, label "ax",
+type "$a":
+ax $a wff aa $.
+The variable "aa" does not appear in an active "$f" statement.
+
+?Error on line 3 of file "placeholder-unify.mm" at statement 3, label "th",
+type "$p":
+th $p wff bb $= ax $.
+          ^^
+This math symbol was not declared (with a "$c" or "$v" statement).
+
+?Error on line 3 of file "placeholder-unify.mm" at statement 3, label "th",
+type "$p":
+th $p wff bb $= ax $.
+          ^^
+This variable does not occur in any active "$e" or "$f" hypothesis.  All
+variables in "$a" and "$p" statements must appear in at least one such
+hypothesis.
+
+?Error on line 3 of file "placeholder-unify.mm" at statement 3, label "th",
+type "$p":
+th $p wff bb $= ax $.
+The variable "bb" does not appear in an active "$f" statement.
+
+6 errors were found.
+MM> Continuous scrolling is now in effect.
+MM> MM> MM> MM> Entering the Proof Assistant.  HELP PROOF_ASSISTANT for help, EXIT to exit.
+Step 1 cannot be unified.  THERE IS AN ERROR IN THE PROOF.
+You will be working on statement (from "SHOW STATEMENT th"):
+3 th $p wff bb $= ... $.
+Note:  The proof you are starting with is already complete.
+MM-PA> MM-PA> Exiting the Proof Assistant.  Type EXIT again to exit Metamath.

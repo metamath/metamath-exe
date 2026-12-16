@@ -200,7 +200,7 @@ nmbrString *makeSubstUnif(flag *newVarFlag,
     if (g_MathToken[tokenNum].tokenType == (char)con_) {
       q++;
     } else {
-      if (tokenNum > g_mathTokens) {
+      if (isDummyVar(tokenNum)) {
         // It's a candidate for substitution
         m = nmbrElementIn(1,stackUnkVar,tokenNum);
 /*E*/if(db7)print2("token is %s, m is %ld\n",g_MathToken[tokenNum].tokenName,m);
@@ -232,7 +232,7 @@ nmbrString *makeSubstUnif(flag *newVarFlag,
       result[q] = tokenNum;
       q++;
     } else {
-      if (tokenNum > g_mathTokens) {
+      if (isDummyVar(tokenNum)) {
         // It's a candidate for substitution
         k = g_MathToken[tokenNum].tmp; // Position in stackUnkVar
         if (k != -1) {
@@ -281,7 +281,7 @@ char unify(
 // The caller must assign (*stateVector) to a legal pntrString
 // (e.g. NULL_PNTRSTRING) before calling.
 //
-// All variables with a tokenNum > g_mathTokens are assumed
+// All variables with tokenNum > g_dummyVarBase are assumed
 // to be "unknown" variables that can be assigned; all other
 // variables are treated like constants in the unification
 // algorithm.
@@ -414,7 +414,7 @@ char unify(
     nmbrLet(&unkVars, nmbrSpace(j + k));
     unkVarsLen = 0;
     for (i = 0; i < j; i++) {
-      if (schemeA[i] > g_mathTokens) {
+      if (isDummyVar(schemeA[i])) {
         // It's an "unknown" variable
         breakFlag = 0;
         for (m = 0; m < unkVarsLen; m++) {
@@ -432,7 +432,7 @@ char unify(
     // Save the length of the list of unknown variables in schemeA
     schemeAUnkVarsLen = unkVarsLen;
     for (i = 0; i < k; i++) {
-      if (schemeB[i] > g_mathTokens) {
+      if (isDummyVar(schemeB[i])) {
         // It's an "unknown" variable
         breakFlag = 0;
         for (m = 0; m < unkVarsLen; m++) {
@@ -570,8 +570,8 @@ char unify(
     // One of the strings is at the end.
     if (schA[p] != schB[p]) {
       // But one is longer than the other.
-      if (schA[p] <= g_mathTokens &&
-          schB[p] <= g_mathTokens) {
+      if (!isDummyVar(schA[p]) &&
+          !isDummyVar(schB[p])) {
         // Neither token is an unknown variable.  (Otherwise we might be able
         // to assign the unknown variable to a null string, thus making
         // the schemes match, so we shouldn't backtrack.)
@@ -600,7 +600,7 @@ char unify(
   // A test case:
   // schemeA is $$ |- ( ( ?463 -> -. -. ph ) -> ( -. ph -> ( ph -> -. -. ph ) ) ).
   // schemeB is $$ |- ( ?464 -> ( ?465 -> ?464 ) ).
-  if (schB[p] > g_mathTokens && schA[p] > g_mathTokens) {
+  if (isDummyVar(schB[p]) && isDummyVar(schA[p])) {
     // Both scheme A and scheme B have variables in the match position.
     // Which one to use?
     // * If neither A nor B is on the stack, use A. Backtrack will put B
@@ -619,7 +619,7 @@ char unify(
   }
 
  schBUnk:
-  if (schB[p] > g_mathTokens) {
+  if (isDummyVar(schB[p])) {
 /*E*/if(db6)print2("schB has unknown variable\n");
     // An "unknown" variable is in scheme B
     schemeAFlag = 0;
@@ -664,7 +664,7 @@ char unify(
   }
 
  schAUnk:
-  if (schA[p] > g_mathTokens) {
+  if (isDummyVar(schA[p])) {
 /*E*/if(db6)print2("schA has unknown variable\n");
     // An "unknown" variable is in scheme A
     schemeAFlag = 1;
@@ -1051,7 +1051,7 @@ char unify(
       // See if the token in scheme B at this position is also a variable.
       // If so, switch the stack top variable to the one in scheme B and
       // restart the scan on its length.
-      if (schB[p] > g_mathTokens) {
+      if (isDummyVar(schB[p])) {
 /*E*/if(db6)print2("Switched var-var match to scheme B token %s\n",
 /*E*/     g_MathToken[stackUnkVar[stackTop]].tokenName);
         // The scheme B variable will not be on the stack.
@@ -1529,7 +1529,7 @@ void hentyNormalize(nmbrString **hentyVars, nmbrString **hentyVarStart,
   for (i = 0; i < vars; i++) {
     if ((*hentyVarLen)[i] == 1) {
       var2 = (*hentySubstList)[(*hentyVarStart)[i]];
-      if (var2 > g_mathTokens) {
+      if (isDummyVar(var2)) {
         // It's a variable-for-variable substitution
         var1 = (*hentyVars)[i];
         if (var1 > var2) {
@@ -1542,7 +1542,7 @@ void hentyNormalize(nmbrString **hentyVars, nmbrString **hentyVarStart,
             }
           } // Next j
         } // End if (var1 > var2)
-      } // End if (var2 > g_mathTokens)
+      } // End if (isDummyVar(var2))
     } // End if ((*hentyVarLen)[i] == 1)
   } // Next i
 
